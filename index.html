@@ -694,6 +694,36 @@
   .macro-sim-score span { display: block; font-size: 10.5px; color: var(--faint); }
   .macro-sim-score b { display: block; margin-top: 2px; font: 800 24px var(--mono); color: var(--tone); }
   .macro-sim-note { display: flex; align-items: center; max-width: 250px; padding: 8px 10px; font-size: 10.5px; line-height: 1.45; color: var(--faint); }
+  .cycle-board { margin: 0 0 12px; padding: 12px; border: 1px solid var(--rule); border-radius: 11px; background: rgba(255,255,255,.014); }
+  .cycle-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 9px; }
+  .cycle-head b { font-size: 12.5px; color: #eef2fb; }
+  .cycle-head span { font-size: 10.5px; color: var(--faint); }
+  .cycle-positions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-bottom: 10px; }
+  .cycle-position { padding: 9px 10px; border: 1px solid var(--rule); border-radius: 8px; }
+  .cycle-position span, .cycle-position small { display: block; font-size: 10.5px; color: var(--faint); }
+  .cycle-position b { display: block; margin: 3px 0 2px; font: 750 13px var(--mono); color: #eef2fb; }
+  .cycle-years { display: grid; grid-template-columns: 78px repeat(4,minmax(0,1fr)); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .cycle-years > div { padding: 7px 8px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 650 10.5px var(--mono); color: var(--muted); text-align: right; }
+  .cycle-years > div:nth-child(5n) { border-right: 0; }
+  .cycle-years > div:nth-last-child(-n+5) { border-bottom: 0; }
+  .cycle-years .ch { background: rgba(255,255,255,.025); color: var(--faint); }
+  .cycle-years .rowh { text-align: left; color: var(--faint); }
+  .cycle-years .neg { color: #f0a0b0; }
+  .cycle-takeaway { margin: 9px 1px 0; font-size: 11px; line-height: 1.55; color: var(--muted); }
+  .cycle-takeaway b { color: #eef2fb; }
+  .cycle-thesis { margin-bottom: 10px; padding: 12px 13px; border-left: 3px solid #8cc0ff; background: rgba(106,171,255,.055); border-radius: 0 9px 9px 0; }
+  .cycle-thesis b { display: block; font-size: 14px; color: #eef2fb; }
+  .cycle-thesis span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+  .cycle-timeline { overflow-x: auto; margin-bottom: 10px; }
+  .cycle-timeline svg { display: block; width: 100%; min-width: 1200px; height: auto; }
+  .cy-year { font: 850 13px var(--mono); fill: #f1f4fa; }
+  .cy-return { font: 700 10px var(--mono); }
+  .cy-phase { font: 850 11px var(--sans); letter-spacing: .05em; }
+  .cy-marker { font: 850 11px var(--sans); }
+  .cy-cycle-label { font: 850 12px var(--mono); fill: #aeb9cc; letter-spacing: .09em; }
+  .cycle-legend { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin: 0 0 9px; }
+  .cycle-legend span { padding: 7px 8px; border: 1px solid var(--rule); border-top: 3px solid var(--phase); border-radius: 7px; background: color-mix(in srgb, var(--phase) 13%, transparent); font-size: 10.5px; color: #dfe5f0; }
+  .cycle-legend b { color: var(--phase); font: 850 11px var(--mono); margin-right: 4px; }
   .macro-compare-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
   .macro-compare-item { padding: 10px 11px; border: 1px solid var(--rule); border-radius: 9px; background: rgba(255,255,255,.018); }
   .macro-compare-item > span { display: block; font-size: 10.5px; color: var(--faint); }
@@ -702,6 +732,9 @@
   .macro-history-chart { overflow-x: auto; }
   .macro-history-chart svg { display: block; width: 100%; min-width: 320px; height: auto; }
   .macro-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .macro-history.overview .macro-pair { grid-template-columns: 1fr; }
+  .macro-history.overview .macro-cell.now, .macro-history.overview .macro-similarity, .macro-history.overview .macro-compare-strip { display: none; }
+  .macro-history.overview .macro-cell { padding: 8px 10px 3px; }
   .macro-cell { min-width: 0; padding: 10px 11px 2px; border: 1px solid var(--rule); border-radius: 11px; background: rgba(255, 255, 255, .016); }
   .macro-cell.now { background: rgba(106, 171, 255, .05); border-color: rgba(106, 171, 255, .3); }
   .macro-cell-head { margin-bottom: 6px; font: 800 12.5px var(--sans); color: #eef2fb; }
@@ -709,6 +742,7 @@
   @media (max-width: 1080px) { .macro-pair { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .macro-compare-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .macro-similarity { grid-template-columns: 1fr 1fr; } .macro-sim-note { grid-column: 1 / -1; max-width: none; } }
+  @media (max-width: 760px) { .cycle-positions { grid-template-columns: 1fr; } .cycle-years { grid-template-columns: 60px repeat(4,minmax(58px,1fr)); overflow-x: auto; } .cycle-timeline svg { min-width: 1500px; } .cycle-legend { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   .mh-grid { stroke: var(--rule); stroke-width: 1; }
   .mh-price { fill: none; stroke: #eef2fb; stroke-width: 2.3; }
   .mh-ma { fill: none; stroke: #71809a; stroke-width: 1.7; stroke-dasharray: 6 5; }
@@ -730,6 +764,8 @@
   .mh-caxis { font: 700 14px var(--mono); fill-opacity: .9; }
   .mh-ctag { font: 800 15px var(--sans); }
   .mh-clabel { font: 700 13px var(--mono); fill-opacity: .8; }
+  .mh-cycle-label { font: 850 14px var(--mono); letter-spacing: .05em; }
+  .mh-cycle-year { font: 700 10px var(--sans); }
   .macro-history-note { margin: 8px 0 9px; font-size: 12px; line-height: 1.6; color: var(--muted); }
   .macro-history-note b { color: #eef2fb; }
   .chips.tgez button.on { background: rgba(238, 242, 251, .12); color: #eef2fb; box-shadow: inset 0 0 0 1px rgba(238, 242, 251, .3); }
@@ -1012,15 +1048,17 @@
     <div class="thesis-grid" id="thesisGrid"></div>
     <section class="fdv-model" id="fdvModel"></section>
     <div class="regime-board" id="regimeCompare"></div>
-    <div class="macro-history">
+    <div class="macro-history" id="macroHistory">
       <div class="macro-history-head">
-        <h3 data-en="How similar is VAR now to each listing setup?">VAR 지금은 각 상장 당시와 얼마나 비슷한가?</h3>
+        <h3 id="macroHistoryTitle">VAR 지금은 각 상장 당시와 얼마나 비슷한가?</h3>
         <div class="chips tgez" id="tgeZoomChips">
+          <button type="button" data-tgez="all" data-en="Full history">전체 흐름</button>
           <button type="button" data-tgez="hype" data-en="HYPE at listing">HYPE 상장 당시</button>
           <button type="button" data-tgez="lit" data-en="LIT at listing">LIT 상장 당시</button>
         </div>
       </div>
-      <p class="macro-history-kicker" data-en="Same 330-day window and four market indicators. Choose HYPE or LIT to inspect the setup without mixing the other listing into the chart.">같은 330일 구간과 네 가지 시장 지표로 비교한다. HYPE 또는 LIT를 누르면 <b>다른 상장선이 섞이지 않은 상태</b>로 VAR 지금과 대조된다.</p>
+      <p class="macro-history-kicker" id="macroHistoryKicker">같은 330일 구간·네 가지 단기 지표·4년 사이클 위치로 비교한다. HYPE 또는 LIT를 누르면 <b>다른 상장선이 섞이지 않은 상태</b>로 VAR 지금과 대조된다.</p>
+      <div class="cycle-board" id="btcCycleBoard"></div>
       <div class="macro-similarity" id="tgeSimilarityScore"></div>
       <div class="macro-compare-strip" id="tgeSituationCompare"></div>
       <div class="macro-pair">
@@ -1571,7 +1609,7 @@ const TGE_ZOOM_KEYS = ["all", "hype", "lit"];
    나란히 놓고 모양을 눈으로 맞추는 게 목적이라 두 칸은 같은 눈금·같은 크기로 그린다. */
 function drawMacroCell(host, noteEl, zoom, varTgeDay) {
   if (!host) return;
-  const W = 760, H = 520, PADL = 46, R = 54;
+  const W = zoom === "all" ? 1420 : 760, H = 520, PADL = 46, R = 54;
   const firstDay = MACRO.startDay, dataLast = firstDay + MACRO.btc.length - 1;
   const endDay = Math.max(dataLast, varTgeDay + 14);
 
@@ -1628,6 +1666,30 @@ function drawMacroCell(host, noteEl, zoom, varTgeDay) {
     }
   }
   const gridSvg = ticks.map(([d, t]) => `<line class="mh-grid" x1="${x(d)}" x2="${x(d)}" y1="38" y2="500"/><text class="mh-axis" x="${x(d) + 4}" y="516">${t}</text>`).join("");
+
+  /* 전체 흐름에서는 BTC 차트 자체를 4년 주기의 Y1~Y4 색으로 나눈다. */
+  let cycleBackdropSvg = "";
+  if (zoom === "all") {
+    const colors = ["#79b7ff", "#58d8c4", "#f2bd67", "#ef8499"];
+    const names = [L("회복·축적", "recovery"), L("확장·반감기", "expansion"), L("피크·분배", "peak/distribution"), L("약세·리셋", "bear/reset")];
+    const fromYear = new Date(d0 * 86400000).getUTCFullYear();
+    const toYear = new Date(d1 * 86400000).getUTCFullYear();
+    const bands = [];
+    for (let year = fromYear; year <= toYear; year += 1) {
+      const phase = ((year - 2011) % 4 + 4) % 4;
+      const ys = Math.max(d0, dayOf(`${year}-01-01`));
+      const ye = Math.min(d1, dayOf(`${year + 1}-01-01`));
+      if (ye <= ys) continue;
+      const bx = x(ys), bw = Math.max(1, x(ye) - bx);
+      bands.push(`<g class="mh-cycle-band">
+        <rect x="${bx}" y="38" width="${bw}" height="462" fill="${colors[phase]}" opacity=".105"/>
+        <rect x="${bx}" y="38" width="${bw}" height="4" fill="${colors[phase]}" opacity=".9"/>
+        <text class="mh-cycle-label" x="${bx + bw/2}" y="58" text-anchor="middle" fill="${colors[phase]}">Y${phase + 1}</text>
+        <text class="mh-cycle-year" x="${bx + bw/2}" y="73" text-anchor="middle" fill="${colors[phase]}">${names[phase]}</text>
+      </g>`);
+    }
+    cycleBackdropSvg = bands.join("");
+  }
 
   let events = [
     { key: "hype", day: dayOf(CASES.hype.tge), label: L("HYPE 상장", "HYPE listing"), short: "HYPE", color: CASES.hype.accent },
@@ -1721,6 +1783,7 @@ function drawMacroCell(host, noteEl, zoom, varTgeDay) {
 
   const lastVisBtc = btcV.at(-1), lastVisDom = domV.at(-1);
   host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("비트코인 가격, 200일선, 스테이블 도미넌스, 주봉 MACD", "Bitcoin price, 200-day line, stablecoin dominance and weekly MACD")}${coin ? L(` 와 ${coin.label} 배수 궤적`, `, with ${coin.label}'s multiple path`) : ""}">
+    ${cycleBackdropSvg}
     ${gridSvg}
     <line class="mh-grid" x1="${PADL}" x2="${W - R}" y1="312" y2="312"/><line class="mh-grid" x1="${PADL}" x2="${W - R}" y1="416" y2="416"/>
     ${futureSvg}
@@ -1744,10 +1807,61 @@ const TGE_CELL_TITLE = () => ({
   lit: L("LIT 상장 전후 · 25.12.22", "Around the LIT listing · 25.12.22"),
 });
 
+function drawFourYearCycleTimeline(varTge) {
+  const annual = [
+    [2011,1319],[2012,218],[2013,5537],[2014,-57.7],
+    [2015,33.7],[2016,123],[2017,1414],[2018,-74.7],
+    [2019,94],[2020,308],[2021,57.5],[2022,-63.9],
+    [2023,157],[2024,121],[2025,-6.3],[2026,-10.1],[2027,null],
+  ];
+  const W = 1400, H = 242, left = 18, top = 52, base = 178, cell = (W - left * 2) / annual.length;
+  const fills = ["rgba(106,171,255,.19)","rgba(79,214,195,.17)","rgba(247,185,85,.17)","rgba(240,110,135,.18)"];
+  const phaseColors = ["#79b7ff","#58d8c4","#f2bd67","#ef8499"];
+  const height = (v) => v == null ? 0 : Math.min(105, 18 + Math.log10(1 + Math.abs(v)) * 28);
+  const cells = annual.map(([year, ret], i) => {
+    const phase = (year - 2011) % 4, x = left + i * cell, h = height(ret);
+    const bar = ret == null
+      ? `<rect x="${x + cell*.34}" y="${base-4}" width="${cell*.32}" height="8" rx="2" fill="#506078" opacity=".45"/>`
+      : `<rect x="${x + cell*.25}" y="${ret >= 0 ? base-h : base}" width="${cell*.5}" height="${h}" rx="2" fill="${ret >= 0 ? "#50bfae" : "#d56b82"}" opacity=".88"/>`;
+    const label = ret == null ? L("다음 1년차", "next Y1") : `${ret > 0 ? "+" : "−"}${Math.abs(ret).toLocaleString()}%`;
+    const labelY = ret == null ? base - 10 : (ret >= 0 ? Math.max(top + 13, base-h-6) : Math.min(201, base+h+13));
+    return `<rect x="${x}" y="${top}" width="${cell}" height="154" fill="${fills[phase]}"/>
+      <rect x="${x}" y="${top}" width="${cell}" height="4" fill="${phaseColors[phase]}" opacity=".9"/>
+      <line x1="${x}" x2="${x}" y1="${top}" y2="206" stroke="${phase === 0 ? "#8190a8" : "#465064"}" stroke-width="${phase === 0 ? 2 : 1}"/>${bar}
+      <text class="cy-return" x="${x+cell/2}" y="${labelY}" text-anchor="middle" fill="${ret != null && ret < 0 ? "#f0a0b0" : "#a9d9d0"}">${label}</text>
+      <text class="cy-year" x="${x+cell/2}" y="224" text-anchor="middle">${year}</text>
+      <text class="cy-phase" x="${x+cell/2}" y="238" text-anchor="middle" fill="${phaseColors[phase]}">Y${phase+1}</text>`;
+  }).join("");
+  const eventX = (iso) => {
+    const d = new Date(iso + "T00:00:00Z"), y = d.getUTCFullYear();
+    return left + ((y - 2011) + (d - new Date(Date.UTC(y,0,1))) / (new Date(Date.UTC(y+1,0,1)) - new Date(Date.UTC(y,0,1)))) * cell;
+  };
+  const markers = [[CASES.hype.tge,"HYPE",CASES.hype.accent],[CASES.lit.tge,"LIT",CASES.lit.accent],[varTge,"VAR","#6aabff"]].map(([iso,label,color], i) => {
+    const x = eventX(iso);
+    const labelY = 16 + i * 14;
+    return `<line x1="${x}" x2="${x}" y1="${labelY + 5}" y2="206" stroke="${color}" stroke-width="2" ${label === "VAR" ? 'stroke-dasharray="5 4"' : ""}/>
+      <text class="cy-marker" x="${x - 5}" y="${labelY}" text-anchor="end" fill="${color}">${label} · ${iso}</text>`;
+  }).join("");
+  const groups = [2011,2015,2019,2023].map((year) => {
+    const x = left + (year-2011)*cell;
+    return `<path d="M${x+3},50H${Math.min(W-left,x+cell*4-3)}" stroke="#71809a" stroke-width="1.5"/><text class="cy-cycle-label" x="${x+6}" y="65">${year}–${year+3} CYCLE</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("2011~2027 비트코인 4년 사이클과 세 상장 위치", "Bitcoin four-year cycles from 2011 to 2027 and three listing positions")}">${groups}${cells}<line x1="${left}" x2="${W-left}" y1="${base}" y2="${base}" stroke="#71809a"/>${markers}</svg>`;
+}
+
 function renderTgeMacroChart(varTgeDay) {
-  const zoom = ["hype", "lit"].includes(state.tgeZoom) ? state.tgeZoom : "hype";
+  const zoom = ["all", "hype", "lit"].includes(state.tgeZoom) ? state.tgeZoom : "all";
   drawMacroCell($("#tgeMacroChart"), $("#tgeMacroNote"), zoom, varTgeDay);
-  drawMacroCell($("#tgeNowChart"), $("#tgeNowNote"), "var", varTgeDay);
+  if (zoom !== "all") drawMacroCell($("#tgeNowChart"), $("#tgeNowNote"), "var", varTgeDay);
+  const history = $("#macroHistory");
+  if (history) history.classList.toggle("overview", zoom === "all");
+  const historyTitle = $("#macroHistoryTitle"), historyKicker = $("#macroHistoryKicker");
+  if (historyTitle) historyTitle.textContent = zoom === "all"
+    ? L("BTC 장기 흐름 위의 HYPE·LIT·VAR", "HYPE, LIT and VAR on Bitcoin's long history")
+    : L("VAR 지금은 각 상장 당시와 얼마나 비슷한가?", "How similar is VAR now to each listing setup?");
+  if (historyKicker) historyKicker.innerHTML = zoom === "all"
+    ? L(`<b>${MACRO.start.slice(0, 4)}~${MACRO.asof.slice(0, 4)}</b> BTC 로그 가격·200일선·스테이블 도미넌스·주봉 MACD. 세로선으로 HYPE·LIT 상장과 VAR 예정일의 사이클 위치를 한눈에 본다.`, `<b>${MACRO.start.slice(0, 4)}–${MACRO.asof.slice(0, 4)}</b> BTC log price, 200-day line, stablecoin dominance and weekly MACD. Vertical lines locate HYPE, LIT and VAR in the cycle.`)
+    : L("같은 330일 구간·네 가지 단기 지표·4년 사이클 위치로 비교한다. HYPE 또는 LIT를 누르면 <b>다른 상장선이 섞이지 않은 상태</b>로 VAR 지금과 대조된다.", "Same 330-day window, four short-term indicators, and cycle position. Choose HYPE or LIT without mixing the other listing into the chart.");
   const head = $("#tgeMainHead");
   if (head) head.textContent = TGE_CELL_TITLE()[zoom] || "";
   const chips = $("#tgeZoomChips");
@@ -1756,19 +1870,52 @@ function renderTgeMacroChart(varTgeDay) {
   const h = macroSnap(dayOf(CASES.hype.tge));
   const l = macroSnap(dayOf(CASES.lit.tge));
   const n = macroSnap(MACRO.startDay + MACRO.btc.length - 1);
+  const cycleInfo = (iso) => {
+    const date = new Date(iso + "T00:00:00Z"), year = date.getUTCFullYear();
+    const yearNo = ((year - 2011) % 4 + 4) % 4 + 1;
+    const nextYear1 = year + ((5 - yearNo) % 4 || 4);
+    const reset = new Date(Date.UTC(nextYear1, 0, 1));
+    return { yearNo, daysToReset: Math.round((reset - date) / 86400000), nextYear1 };
+  };
+  const cycleH = cycleInfo(CASES.hype.tge), cycleL = cycleInfo(CASES.lit.tge), cycleV = cycleInfo(state.tge);
+  const cycleBoard = $("#btcCycleBoard");
+  if (cycleBoard) cycleBoard.innerHTML = `
+    <div class="cycle-head"><b>${L("BTC 4년 사이클 위치", "BTC four-year cycle position")}</b><span>${L("달력연도 기준 · 1년차 2011/15/19/23/27", "calendar-year convention · Year 1: 2011/15/19/23/27")}</span></div>
+    <div class="cycle-thesis"><b>${L("핵심 가설 · LIT의 상장 후 경로를 VAR에 그대로 복사하면 안 된다", "Core thesis · LIT's post-listing path should not be copied directly onto VAR")}</b><span>${L("LIT는 3년차 마지막에 상장해 곧바로 역사적으로 약했던 4년차로 들어갔다. VAR은 4년차 마지막에 상장해 다음 회복·축적 1년차를 앞둔다. 즉 두 상장의 출발 방향이 반대라는 것이 4년 주기론의 주장이다.", "LIT launched at the end of Year 3 and immediately entered the historically weak Year 4. VAR launches at the end of Year 4 and faces the next recovery/accumulation Year 1. The four-year-cycle thesis is that their forward directions are opposite.")}</span></div>
+    <div class="cycle-legend">
+      <span style="--phase:#79b7ff"><b>Y1</b>${L("회복·축적", "Recovery")}</span>
+      <span style="--phase:#58d8c4"><b>Y2</b>${L("확장·반감기", "Expansion")}</span>
+      <span style="--phase:#f2bd67"><b>Y3</b>${L("피크·분배", "Peak/distribution")}</span>
+      <span style="--phase:#ef8499"><b>Y4</b>${L("약세·리셋", "Bear/reset")}</span>
+    </div>
+    <div class="cycle-timeline">${drawFourYearCycleTimeline(state.tge)}</div>
+    <div class="cycle-positions">
+      <div class="cycle-position"><span>HYPE · ${CASES.hype.tge}</span><b>${L(`${cycleH.yearNo}년차`, `Year ${cycleH.yearNo}`)}</b><small>${L(`다음 1년차까지 ${cycleH.daysToReset}일`, `${cycleH.daysToReset}d to next Year 1`)}</small></div>
+      <div class="cycle-position"><span>LIT · ${CASES.lit.tge}</span><b>${L(`${cycleL.yearNo}년차`, `Year ${cycleL.yearNo}`)}</b><small>${L(`다음 1년차까지 ${cycleL.daysToReset}일`, `${cycleL.daysToReset}d to next Year 1`)}</small></div>
+      <div class="cycle-position" style="border-color:rgba(106,171,255,.35)"><span>VAR · ${state.tge}</span><b style="color:#8cc0ff">${L(`${cycleV.yearNo}년차 말기`, `Late Year ${cycleV.yearNo}`)}</b><small>${L(`다음 1년차까지 ${cycleV.daysToReset}일`, `${cycleV.daysToReset}d to next Year 1`)}</small></div>
+    </div>
+    <div class="cycle-years">
+      <div class="ch rowh">${L("사이클", "Cycle")}</div><div class="ch">${L("1년차", "Year 1")}</div><div class="ch">${L("2년차", "Year 2")}</div><div class="ch">${L("3년차", "Year 3")}</div><div class="ch">${L("4년차", "Year 4")}</div>
+      <div class="rowh">2011–14</div><div>+1,319%</div><div>+218%</div><div>+5,537%</div><div class="neg">−57.7%</div>
+      <div class="rowh">2015–18</div><div>+33.7%</div><div>+123%</div><div>+1,414%</div><div class="neg">−74.7%</div>
+      <div class="rowh">2019–22</div><div>+94.0%</div><div>+308%</div><div>+57.5%</div><div class="neg">−63.9%</div>
+      <div class="rowh">2023–26</div><div>+157%</div><div>+121%</div><div class="neg">−6.3%</div><div class="neg">−10.1% YTD</div>
+    </div>
+    <p class="cycle-takeaway">${L(`<b>읽는 법:</b> 과거 세 번의 완결된 4년차는 모두 음수였다. 다만 2025년 3년차도 −6.3%였으므로 “1~3년차는 항상 상승”은 깨졌다. VAR은 ${state.tge} 기준 다음 1년차까지 ${cycleV.daysToReset}일 남아 LIT보다 <b>회복 사이클에 가까운 출시 시점</b>이라는 주장은 타당하지만, 보장으로 쓰면 안 된다.`, `<b>Read:</b> all three completed Year 4s were negative. But Year 3 in 2025 also lost 6.3%, so “Years 1–3 are always positive” no longer holds. At ${state.tge}, VAR is ${cycleV.daysToReset} days from the next Year 1, supporting a <b>closer-to-recovery launch timing</b> than LIT—but not a guarantee.`)}<br>${L("연간 수익률 출처", "Annual-return sources")}: <a href="https://assets.ctfassets.net/i0qyt2j9snzb/4HQfqsfhDPps5ZVxUgLtHZ/041dddbbb9343b83ab82eb1f73be04ab/Ahead_of_the_curve_-_January_6_2026.pdf" target="_blank" rel="noopener">K33 Research</a> · <a href="https://bitquant.com/coin/bitcoin/returns" target="_blank" rel="noopener">BitQuant</a></p>`;
   const dims = [
     ["r60", .20, 1], ["ma200", .20, 1], ["macdHist", .012, 2], ["dom90", 1, 2],
   ];
-  const distance = (base) => dims.reduce((sum, [key, scale, weight]) => sum + weight * Math.abs(n[key] - base[key]) / scale, 0);
-  const dh = distance(h), dl = distance(l);
+  const distance = (base, cycle) => dims.reduce((sum, [key, scale, weight]) => sum + weight * Math.abs(n[key] - base[key]) / scale, 0)
+    + 2 * Math.abs(cycleV.daysToReset - cycle.daysToReset) / 365;
+  const dh = distance(h, cycleH), dl = distance(l, cycleL);
   const hypeSimilarity = Math.round((1 / Math.max(.001, dh)) / ((1 / Math.max(.001, dh)) + (1 / Math.max(.001, dl))) * 100);
   const litSimilarity = 100 - hypeSimilarity;
   const score = $("#tgeSimilarityScore");
   if (score) score.innerHTML = `
     <div class="macro-sim-score" style="--score:${hypeSimilarity}%;--tone:${CASES.hype.accent}"><span>${L("HYPE 상장 당시와 상대 유사도", "Relative similarity to HYPE listing")}</span><b>${hypeSimilarity}%</b></div>
     <div class="macro-sim-score" style="--score:${litSimilarity}%;--tone:${CASES.lit.accent}"><span>${L("LIT 상장 당시와 상대 유사도", "Relative similarity to LIT listing")}</span><b>${litSimilarity}%</b></div>
-    <div class="macro-sim-note">${L("BTC 60일 모멘텀·200일선·주봉 MACD·스테이블 도미넌스의 거리 역수를 정규화한 상대값 · 합계 100%", "Relative score from normalized inverse distance across BTC momentum, 200-day line, weekly MACD and stable dominance · totals 100%")}</div>`;
-  if (compare) {
+    <div class="macro-sim-note">${L("단기 4개 지표 + 4년 사이클 위치의 거리 역수를 정규화한 상대값 · 합계 100%", "Normalized inverse-distance score across four short-term indicators plus four-year cycle position · totals 100%")}</div>`;
+  if (compare && zoom !== "all") {
     const selected = zoom === "lit" ? l : h;
     const selectedCase = CASES[zoom];
     const rows = [
@@ -1829,7 +1976,7 @@ const state = {
   font: "pretendard",
   view: "simple",  // simple = 할 일만, full = 표까지
   scenario: "lit",  // 이 파일은 LIT 길로 열린다 (index.html에서 자동 생성)
-  tgeZoom: "lit",  // BTC 차트 확대 구간 — all | hype | lit | var
+  tgeZoom: "all",  // BTC 차트 — 전체 장기 흐름이 기본, HYPE/LIT는 상세 비교
   lang: "ko",      // 화면 언어 — ko | en
   live: false,
   day: null,       // 일봉 — 저장본으로 시작하고, 라이브가 오면 교체
